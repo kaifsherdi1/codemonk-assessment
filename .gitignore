@@ -1,0 +1,22 @@
+# secrets
+.env
+backend/.env
+
+# python
+.venv/
+__pycache__/
+*.pyc
+
+# runtime data (SQLite, DuckDB, Chroma, uploads)
+backend/data/
+
+# node
+node_modules/
+frontend/dist/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+__MACOSX/
+Thumbs.db

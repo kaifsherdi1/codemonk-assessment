@@ -1,0 +1,32 @@
+# Web API
+fastapi
+uvicorn[standard]
+python-multipart
+python-dotenv
+
+# AI layer (LangChain core + LangGraph)
+langchain-core
+langgraph
+langchain-google-genai
+langchain-groq
+langchain-chroma
+chromadb
+fastembed
+
+# Tables
+duckdb
+pandas
+tabulate
+
+# Documents
+pypdf
+python-docx
+python-dateutil
+
+# Chat export + charts
+markdown
+xhtml2pdf
+matplotlib
+
+# Web search (bonus)
+tavily-python
