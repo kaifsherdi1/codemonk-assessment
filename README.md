@@ -285,3 +285,9 @@ frontend/
 evaluation/              chat1.pdf, chat2.pdf, chat3.pdf (exported from the app)
 sample_data/             the assignment's VoltKart sample bundle (CSV tables, dated documents)
 ```
+
+## Use of AI coding tools
+
+This project was built with help from an AI coding assistant (Claude Code). The full, unedited
+session logs are kept locally and are not part of this repository, as the assignment asks. They can
+be opened during the live round.
