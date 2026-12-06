@@ -16,6 +16,17 @@ def _records(df, limit: int) -> list[dict]:
     return json.loads(df.head(limit).to_json(orient="records", date_format="iso"))
 
 
+def _as_text(df) -> str:
+    """Markdown table for the model. Money keeps 2 decimals; whole-number columns (counts, units)
+    are shown without '.00' so the model does not write '23.00 units'."""
+    df = df.copy()
+    for col in df.select_dtypes("number").columns:
+        s = df[col].dropna()
+        if len(s) and (s == s.round()).all():
+            df[col] = df[col].astype("Int64")
+    return df.to_markdown(index=False, floatfmt=".2f")
+
+
 def make_tools(ctx: RequestContext) -> list:
 
     @tool
@@ -31,7 +42,7 @@ def make_tools(ctx: RequestContext) -> list:
         cid = ctx.add_citation("table", {
             "tables": tables.tables_used(q), "sql": q, "row_count": len(df),
             "columns": [str(c) for c in df.columns], "preview": _records(df, 15)})
-        body = df.head(MAX_ROWS_TO_MODEL).to_markdown(index=False, floatfmt=".2f") if len(df) else "(no rows)"
+        body = _as_text(df.head(MAX_ROWS_TO_MODEL)) if len(df) else "(no rows)"
         more = f"\n... {len(df) - MAX_ROWS_TO_MODEL} more rows not shown" if len(df) > MAX_ROWS_TO_MODEL else ""
         return f"Citation id: [{cid}]  ({len(df)} rows)\n{body}{more}"
 
@@ -92,7 +103,7 @@ def make_tools(ctx: RequestContext) -> list:
         ctx.chart = {"type": chart_type, "title": title, "x_label": x_label, "y_label": y_label,
                      "data": data, "citation_id": cid}
         return (f"Chart created. Citation id: [{cid}]. Data points:\n"
-                + df.to_markdown(index=False, floatfmt=".2f"))
+                + _as_text(df))
 
     tool_list = [run_sql, search_documents, make_chart]
 
