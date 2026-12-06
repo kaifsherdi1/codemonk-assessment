@@ -108,6 +108,8 @@ cd ../frontend && npm install && npm run dev   # terminal 2 -> http://localhost:
 ```
 
 Open <http://localhost:5173>, upload the files (drop them anywhere on the page, or use "Upload"), and ask.
+The assignment's sample bundle is included in `sample_data/VoltKart_Sample_Bundle/`: upload all
+files from its `tables/` and `documents/` folders plus `DATA_DICTIONARY.md`.
 The first upload downloads the small local embedding model (~70 MB, once).
 
 **Single-server option:** `cd frontend && npm run build`, then the backend also serves the UI at
@@ -281,4 +283,5 @@ backend/
 frontend/
   src/App.jsx, api.js, utils.js, components/ (Sidebar, ChatPanel, Message, Sources, ChartView)
 evaluation/              chat1.pdf, chat2.pdf, chat3.pdf (exported from the app)
+sample_data/             the assignment's VoltKart sample bundle (CSV tables, dated documents)
 ```

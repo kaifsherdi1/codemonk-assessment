@@ -1,0 +1,8 @@
+# Binary files: never touch line endings
+*.pdf  binary
+*.docx binary
+*.png  binary
+*.jpg  binary
+*.ico  binary
+# Keep the sample bundle byte-for-byte identical to the original
+sample_data/** -text
